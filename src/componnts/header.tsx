@@ -12,11 +12,11 @@ const menuItems = [
 const Header = () => {
     const headerRef = useRef<HTMLElement>(null)
     const [activeSection, setActiveSection] = useState("")
+    const frameRef = useRef<number | null>(null)
 
     useEffect(() => {
-        let frame = 0
         const updateActiveSection = () => {
-            frame = 0
+            frameRef.current = null
             // Include the 88px section scroll margin so clicked anchors become active.
             const offset = Math.max(88, (headerRef.current?.getBoundingClientRect().height ?? 0) + 24) + 1
             let current = ""
@@ -31,7 +31,7 @@ const Header = () => {
             setActiveSection(current)
         }
         const scheduleUpdate = () => {
-            if (!frame) frame = window.requestAnimationFrame(updateActiveSection)
+            if (frameRef.current === null) frameRef.current = window.requestAnimationFrame(updateActiveSection)
         }
         const observer = new ResizeObserver(scheduleUpdate)
         observer.observe(document.body)
@@ -39,7 +39,7 @@ const Header = () => {
         window.addEventListener("scroll", scheduleUpdate, { passive: true })
         window.addEventListener("resize", scheduleUpdate)
         return () => {
-            window.cancelAnimationFrame(frame)
+            if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current)
             observer.disconnect()
             window.removeEventListener("scroll", scheduleUpdate)
             window.removeEventListener("resize", scheduleUpdate)
