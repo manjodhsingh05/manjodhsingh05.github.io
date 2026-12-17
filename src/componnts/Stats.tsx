@@ -1,8 +1,10 @@
+import { professionalExperienceLabel } from '../data/employment'
+
 const Stats = () => {
     const statsData = [
         {
             id: 1,
-            number: "8+",
+            number: professionalExperienceLabel(),
             text: "Years in UI/UX & web design"
         },
         {
