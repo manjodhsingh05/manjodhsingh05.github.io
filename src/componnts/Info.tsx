@@ -2,6 +2,7 @@ import { NavLink } from "react-router-dom";
 import user from "../assets/img/download.webp";
 import { useRef } from "react";
 import type { MouseEvent } from "react";
+import { professionalExperienceLabel } from "../data/employment";
 const Info = () => {
     const cardRef = useRef<HTMLDivElement>(null);
 
@@ -45,8 +46,8 @@ const Info = () => {
                         <div className="info-side">
                             <h6>Open to opportunities · Mohali, India · Remote / Hybrid</h6>
                             <h1>Manjodh Singh</h1>
-                            <h4>Senior UI/UX Designer · Product Designer · Web Designer</h4>
-                            <p>I turn complex business workflows into clear, intuitive digital experiences. With 8+ years in UI/UX and web design, I connect user needs, product goals, and frontend feasibility.</p>
+                            <h4>Senior Product &amp; UI/UX Designer</h4>
+                            <p>I turn complex business workflows into clear, intuitive digital experiences. With {professionalExperienceLabel()} years in UI/UX and web design, I connect user needs, product goals, and frontend feasibility.</p>
                             <div className="action">
                                 <NavLink to='https://www.behance.net/manjodhsingh' target="_blank" className='btn'>See my work</NavLink>
                                 <NavLink to='mailto:manjodhs11@gmail.com' className='btn'>Get in touch</NavLink>
@@ -88,7 +89,7 @@ const Info = () => {
                                         className="fl-content"
                                         style={{ animationDelay: "-2s" }}
                                     >
-                                        <b>8+</b>
+                                        <b>{professionalExperienceLabel()}</b>
                                         <h4>Years of Experience</h4>
                                     </div>
                                 </div>
